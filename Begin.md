@@ -22,7 +22,134 @@ Composer (without Symfony CLI):
     composer create-project symfony/website-skeleton <PROJECT_NAME>
     composer create-project symfony/website-skeleton:"^4.4" <PROJECT_NAME>
 
-Starting local (symfony cli) server: `symfony server:start`
+Starting local (Symfony cli) server: `symfony server:start`
+
+### REMOVE & INSTALL
+
+Disable dockers services:
+
+    sudo systemctl show docker.service
+    sudo systemctl stop docker.service 
+    sudo systemctl disable docker.service
+
+Overviews service:
+//sudo service docker stop 
+
+sudo service docker status 
+
+***
+
+Uninstall the Docker Engine, CLI, and Containerd packages:
+
+    sudo apt-get remove docker docker-engine docker.io containerd runc
+    sudo apt-get purge docker-ce docker-ce-cli containerd.io
+
+Images, containers, volumes, or customized configuration files on your host are not automatically removed. To delete all images, containers, and volumes:
+
+    sudo rm -rf /var/lib/docker
+    sudo rm -rf /var/lib/containerd
+
+***
+
+Update the apt package index and install packages to allow apt to use a repository over HTTPS:
+
+    sudo apt-get update && \
+    sudo apt-get install -y \
+        apt-transport-https \
+        ca-certificates \
+        curl \
+        wget \
+        gnupg \
+        lsb-release
+
+//info: cgroupfs-mount docker-ce-rootless-extras docker-scan-plugin pigz slirp4netns
+
+Add Docker’s official GPG key:
+
+ 	curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+	echo \
+		"deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+		$(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+
+	sudo apt-get update
+	sudo apt-get install -y docker-ce docker-ce-cli containerd.io
+
+***
+
+Permissions.
+To create the docker group and add your user:
+
+	sudo groupadd docker
+
+	sudo usermod -aG docker $USER
+
+	newgrp docker 
+
+	sudo chown "$USER":"$USER" /home/"$USER"/.docker -R
+	sudo chmod g+rwx "$HOME/.docker" -R
+
+	sudo systemctl enable docker.service
+	sudo systemctl enable containerd.service
+
+***
+
+Configure services:
+
+ 	sudo systemctl edit docker.service
+
+
+Reload the systemctl configuration.
+
+	sudo systemctl daemon-reload
+
+
+Restart Docker.
+
+	sudo systemctl restart docker.service
+
+
+Checking:
+
+	sudo netstat -lntp | grep dockerd
+
+***
+
+Remote access with daemon.json
+Set the hosts array in the /etc/docker/daemon.json to connect to the UNIX socket and an IP address, as follows:
+	
+	sudo nano /etc/docker/daemon.json
+
+	{
+	  "hosts": ["unix:///var/run/docker.sock", "tcp://127.0.0.1:2375"]
+	}
+
+Re & Check
+
+***
+
+Configure checking docker daemon:
+
+	curl https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh > check-config.sh
+
+ 	bash ./check-config.sh
+
+***
+
+Add dns conf:
+
+	sudo nano /etc/docker/daemon.json
+
+	{
+	  "dns": ["8.8.8.8", "8.8.4.4"]
+	}
+
+
+***
+***
+***
+***
 
 ## BEGINNING
 
