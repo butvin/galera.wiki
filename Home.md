@@ -1,6 +1,8 @@
-## [SYMFONY CLI]
+# Symfony.
 
-Install symfony cli:
+###### [SYMFONY CLI]
+
+Downloading and installing symfony cli:
 
     wget https://get.symfony.com/cli/installer -O - | bash
 
@@ -11,27 +13,29 @@ Globally:
 
 ### BUILD
 
-Standart build command:
+**Standart build command:**
 
     symfony new <PROJECT_NAME> --full
     symfony new <PROJECT_NAME> --version=4.4
 
-Without Symfony CLI, using composer:
+**Without Symfony CLI, using composer:**
 
     composer create-project symfony/website-skeleton <PROJECT_NAME>
     composer create-project symfony/website-skeleton:"^4.4" <PROJECT_NAME>
 
+**Starting local (symfony cli) server: **`symfony server:start`
+
+## BEGINNING
+
 ### DIGGING DEEPER
 
-Starting local (symfony cli) server: `symfony server:start`
+**Inside container:**
 
-Inside container:
-
-    composer require logger
-    composer require twig
-    composer require annotations
-    composer require symfony/orm-pack
-    composer require --dev symfony/maker-bundle
+composer require logger
+composer require twig
+composer require annotations
+composer require symfony/orm-pack
+composer require --dev symfony/maker-bundle
 
     php bin/console doctrine:database:create
     php bin/console doctrine:database:create
