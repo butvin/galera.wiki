@@ -21,6 +21,8 @@ Without Symfony CLI, using composer:
     composer create-project symfony/website-skeleton <PROJECT_NAME>
     composer create-project symfony/website-skeleton:"^4.4" <PROJECT_NAME>
 
+### DIGGING DEEPER
+
 Starting local (symfony cli) server: `symfony server:start`
 
 Inside container:
@@ -35,19 +37,22 @@ Inside container:
     php bin/console doctrine:database:create
     php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin
 
+    php bin/console about
+
 Outside container:    
 
-   docker exec -t php-fpm bash -c 'php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin'
+    docker exec -t php-fpm bash -c 'php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin'
+
+Show report: `symfony check:security` [Symfony Security Check Report]
 
 
-symfony check:security
 
 -----------------------------------------------------------------------------------------------------------------------
     
------------------------------------------------------------------------------------------------------------------------
 symfony new <PROJECT_NAME> --demo
+
 -----------------------------------------------------------------------------------------------------------------------
-			php bin/console about
+			
 			----------------------------------------------------
 			php bin/console doctrine:migrations:list
 			php bin/console doctrine:migrations:diff
