@@ -1,6 +1,6 @@
 # Symfony.
 
-###### [SYMFONY CLI]
+[SYMFONY CLI]
 
 **Download & install Symfony Cli:**
 
@@ -32,24 +32,31 @@
 **Inside container:**
 
 composer require logger
+
 composer require twig
+
 composer require annotations
+
 composer require symfony/orm-pack
+
 composer require --dev symfony/maker-bundle
 
-    php bin/console doctrine:database:create
-    php bin/console doctrine:database:create
-    php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin
+php bin/console doctrine:database:create
 
-    php bin/console about
+php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin
+
+php bin/console about
 
 **Outside container:  **  
 
     docker exec -t php-fpm bash -c 'php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin'
 
 **Show report:**
+
 _[Symfony Security Check Report]_
-`symfony check:security` 
+
+    symfony check:security
+
 -----------------------------------------------------------------------------------------------------------------------
 
  #### Example:
@@ -57,9 +64,6 @@ _[Symfony Security Check Report]_
   
 symfony new <PROJECT_NAME> --demo
 			
-    ----------------------------------------------------
-	php bin/console about
-	----------------------------------------------------
 	php bin/console doctrine:migrations:list
 	php bin/console doctrine:migrations:diff
 	php bin/console doctrine:migrations:migrate
@@ -72,6 +76,7 @@ symfony new <PROJECT_NAME> --demo
 	----------------------------------------------------
 	composer require doctrine/annotations symfony/validator
 	composer require symfony/webpack-encore-bundle
+
 -----------------------------------------------------------------------------------------------------------------------
 
 
