@@ -2,11 +2,11 @@
 
 ###### [SYMFONY CLI]
 
-Downloading and installing symfony cli:
+**Download & install Symfony Cli:**
 
     wget https://get.symfony.com/cli/installer -O - | bash
 
-Globally:
+**Globally:**
 
     sudo mv /home/$USER/.symfony/bin/symfony /usr/local/bin/symfony
 
@@ -27,7 +27,7 @@ Globally:
 
 ## BEGINNING
 
-### DIGGING DEEPER
+### START
 
 **Inside container:**
 
@@ -43,42 +43,44 @@ composer require --dev symfony/maker-bundle
 
     php bin/console about
 
-Outside container:    
+**Outside container:  **  
 
     docker exec -t php-fpm bash -c 'php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin'
 
-Show report: `symfony check:security` [Symfony Security Check Report]
+**Show report:**
+_[Symfony Security Check Report]_
+`symfony check:security` 
 
 
 
 -----------------------------------------------------------------------------------------------------------------------
     
 symfony new <PROJECT_NAME> --demo
-
------------------------------------------------------------------------------------------------------------------------
 			
-			----------------------------------------------------
-			php bin/console doctrine:migrations:list
-			php bin/console doctrine:migrations:diff
-			php bin/console doctrine:migrations:migrate
-			----------------------------------------------------
-			php bin/console make:entity --regenerate --overwrite
-			If you make some changes and want to regenerate all getter/setter methods, also pass --overwrite.
-			----------------------------------------------------
-			php bin/console doctrine:query:sql "SELECT * FROM user"
-			send manual\custom sql query 
-			----------------------------------------------------
-			composer require doctrine/annotations symfony/validator
-			composer require symfony/webpack-encore-bundle
+    ----------------------------------------------------
+	php bin/console about
+	----------------------------------------------------
+	php bin/console doctrine:migrations:list
+	php bin/console doctrine:migrations:diff
+	php bin/console doctrine:migrations:migrate
+	----------------------------------------------------
+	php bin/console make:entity --regenerate --overwrite
+	If you make some changes and want to regenerate all getter/setter methods, also pass --overwrite.
+	----------------------------------------------------
+	php bin/console doctrine:query:sql "SELECT * FROM user"
+	send manual\custom sql query 
+	----------------------------------------------------
+	composer require doctrine/annotations symfony/validator
+	composer require symfony/webpack-encore-bundle
 -----------------------------------------------------------------------------------------------------------------------
 
 
 
 [PERMISSION]
 ******************************************************************
-HTTPDUSER=$(ps axo user,comm | grep -E '[a]pache|[h]ttpd|[_]www|[w]ww-data|[n]ginx' | grep -v root | head -1 | cut -d\  -f1) && \
-sudo setfacl -dR -m u:"$HTTPDUSER":rwX -m u:$(whoami):rwX var && \
-sudo setfacl -R -m u:"$HTTPDUSER":rwX -m u:$(whoami):rwX var 
+    HTTPDUSER=$(ps axo user,comm | grep -E '[a]pache|[h]ttpd|[_]www|[w]ww-data|[n]ginx' | grep -v root | head -1 | cut -d\  -f1) && \
+    sudo setfacl -dR -m u:"$HTTPDUSER":rwX -m u:$(whoami):rwX var && \
+    sudo setfacl -R -m u:"$HTTPDUSER":rwX -m u:$(whoami):rwX var 
 ******************************************************************
 
     docker exec -t php-fpm bash -c 'php bin/console fos:user:create dev development.it@mail.org devdev --super-admin'
@@ -88,11 +90,13 @@ run.sh
 > #shellcheck disable=SC2239
 > #!bin/bash
 > #(run.sh file) Symfony 4.4 LTS file permissions
-
 > HTTP_USER=$(ps axo user,comm | grep -E '[a]pache|[h]ttpd|[_]www|[w]ww-data|[n]ginx' | grep -v root | head -1 | cut -d\  -f1)
 > echo 'Fill your currently system users password'
 > sudo -S setfacl -dR -m u:"$HTTP_USER":rwX -m u:"$(whoami)":rwX var
 > sudo -S setfacl -R -m u:"$HTTP_USER":rwX -m u:"$(whoami)":rwX var
+
+### DIGGING DEEPER
+TODO: ...
 
 
  
