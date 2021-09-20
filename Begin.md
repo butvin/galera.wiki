@@ -50,11 +50,11 @@ composer require --dev symfony/maker-bundle
 **Show report:**
 _[Symfony Security Check Report]_
 `symfony check:security` 
-
-
-
 -----------------------------------------------------------------------------------------------------------------------
-    
+
+ #### Example:
+
+  
 symfony new <PROJECT_NAME> --demo
 			
     ----------------------------------------------------
@@ -76,12 +76,17 @@ symfony new <PROJECT_NAME> --demo
 
 
 
-[PERMISSION]
-******************************************************************
-    HTTPDUSER=$(ps axo user,comm | grep -E '[a]pache|[h]ttpd|[_]www|[w]ww-data|[n]ginx' | grep -v root | head -1 | cut -d\  -f1) && \
-    sudo setfacl -dR -m u:"$HTTPDUSER":rwX -m u:$(whoami):rwX var && \
+#### [PERMISSION]
+
+    HTTPDUSER=$(ps axo user,comm | grep -E '[a]pache|[h]ttpd|[_]www|[w]ww-data|[n]ginx' | grep -v root | head -1 | cut -d\  -f1)
+
+    sudo setfacl -dR -m u:"$HTTPDUSER":rwX -m u:$(whoami):rwX var
+
     sudo setfacl -R -m u:"$HTTPDUSER":rwX -m u:$(whoami):rwX var 
-******************************************************************
+
+
+
+**Create user 'dev'**
 
     docker exec -t php-fpm bash -c 'php bin/console fos:user:create dev development.it@mail.org devdev --super-admin'
 
@@ -95,7 +100,10 @@ run.sh
 > sudo -S setfacl -dR -m u:"$HTTP_USER":rwX -m u:"$(whoami)":rwX var
 > sudo -S setfacl -R -m u:"$HTTP_USER":rwX -m u:"$(whoami)":rwX var
 
+***
+
 ### DIGGING DEEPER
+
 TODO: ...
 
 
