@@ -156,11 +156,8 @@ Add dns
 
 ***
 
-If you prefer not to change the Docker daemon’s configuration to use a specific IP address, follow these instructions to disable dnsmasq in NetworkManager.
-Edit the /etc/NetworkManager/NetworkManager.conf file.
-
-Comment out the dns=dnsmasq line by adding a # character to the beginning of the line.
-# dns=dnsmasq
+If you prefer not to change the Docker daemon’s configuration to use a specific IP address, follow these instructions to disable `dnsmasq` in NetworkManager. Edit the `/etc/NetworkManager/NetworkManager.conf` file.
+Comment out the `dns=dnsmasq` line by adding a # character to the beginning of the line `#dns=dnsmasq`
 Save and close the file.
 
 Restart both NetworkManager and Docker. As an alternative, you can reboot your system.
@@ -171,7 +168,9 @@ Restart both NetworkManager and Docker. As an alternative, you can reboot your s
 
 	sudo update-grub
 
-<https://docs.docker.com/engine/install/linux-postinstall/ >
+[`INFO`](https://docs.docker.com/engine/install/linux-postinstall/)
+
+
 
 ***
 
