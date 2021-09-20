@@ -9,9 +9,6 @@ Globally:
 
     sudo mv /home/$USER/.symfony/bin/symfony /usr/local/bin/symfony
 
-
-### BUILD
-
 Standart cli build command:
 
     symfony new <PROJECT_NAME> --full
@@ -24,7 +21,7 @@ Composer (without Symfony CLI):
 
 Starting local (Symfony cli) server: `symfony server:start`
 
-### REMOVE & INSTALL
+## REMOVE & INSTALL
 
 Disable dockers services:
 
@@ -137,7 +134,16 @@ Configure checking docker daemon:
 
 ***
 
-Add dns conf:
+Re & Check
+
+Configure chrcking docker daemon:
+
+	curl https://raw.githubusercontent.com/docker/docker/master/contrib/check-config.sh > check-config.sh
+
+ 	bash ./check-config.sh
+
+
+Add dns
 
 	sudo nano /etc/docker/daemon.json
 
@@ -145,6 +151,29 @@ Add dns conf:
 	  "dns": ["8.8.8.8", "8.8.4.4"]
 	}
 
+
+	ps aux |grep dnsmasq
+
+***
+
+If you prefer not to change the Docker daemon’s configuration to use a specific IP address, follow these instructions to disable dnsmasq in NetworkManager.
+Edit the /etc/NetworkManager/NetworkManager.conf file.
+
+Comment out the dns=dnsmasq line by adding a # character to the beginning of the line.
+# dns=dnsmasq
+Save and close the file.
+
+Restart both NetworkManager and Docker. As an alternative, you can reboot your system.
+
+	sudo systemctl restart network-manager
+	sudo systemctl restart docker	
+
+
+	sudo update-grub
+
+<https://docs.docker.com/engine/install/linux-postinstall/ >
+
+***
 
 ***
 ***
@@ -162,6 +191,7 @@ Inside container:
     composer require annotations
     composer require symfony/orm-pack
     composer require --dev symfony/maker-bundle
+
     php bin/console doctrine:database:create
     php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin
     php bin/console about
