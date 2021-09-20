@@ -1,24 +1,23 @@
 # Symfony.
 
 [SYMFONY CLI]
-
-**Download & install Symfony Cli:**
+Download & install Symfony Cli:
 
     wget https://get.symfony.com/cli/installer -O - | bash
 
-**Globally:**
+Globally:
 
     sudo mv /home/$USER/.symfony/bin/symfony /usr/local/bin/symfony
 
 
 ### BUILD
 
-**Standart build command:**
+Standart cli build command:
 
     symfony new <PROJECT_NAME> --full
     symfony new <PROJECT_NAME> --version=4.4
 
-**Without Symfony CLI, using composer:**
+Composer (without Symfony CLI):
 
     composer create-project symfony/website-skeleton <PROJECT_NAME>
     composer create-project symfony/website-skeleton:"^4.4" <PROJECT_NAME>
@@ -29,40 +28,35 @@ Starting local (symfony cli) server: `symfony server:start`
 
 ### START
 
-**Inside container:**
+Inside container:
 
     composer require logger
-
     composer require twig
-
     composer require annotations
-
     composer require symfony/orm-pack
-
     composer require --dev symfony/maker-bundle
-
     php bin/console doctrine:database:create
-
     php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin
-
     php bin/console about
 
-**Outside container:  **  
+Outside container:
 
     docker exec -t php-fpm bash -c 'php bin/console fos:user:create dev dev.it@mail.org devdev --super-admin'
 
-Show report ( _[Symfony Security Check Report]_ ): `symfony check:security`
-
-
-
-    
+Show report _[Symfony Security Check Report]_: `symfony check:security`
 
 -----------------------------------------------------------------------------------------------------------------------
 
- #### Example:
+#### Example:
 
+Creating _random_ symfony project:
   
-symfony new <PROJECT_NAME> --demo
+    symfony new <PROJECT_NAME> --demo
+
+Required packages:
+
+<TODO:>...
+
 			
 	php bin/console doctrine:migrations:list
 	php bin/console doctrine:migrations:diff
