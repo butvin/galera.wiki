@@ -7,7 +7,7 @@ Download & install Symfony Cli:
 
 Globally:
 
-    sudo mv /home/$USER/.symfony/bin/symfony /usr/local/bin/symfony
+    sudo mv $HOME/.symfony/bin/symfony /usr/local/bin/symfony
 
 Standart cli build command:
 
