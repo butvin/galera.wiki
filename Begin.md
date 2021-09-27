@@ -1,4 +1,4 @@
-# Symfony.
+# Symfony Cli.
 
 [SYMFONY CLI]
 Download & install Symfony Cli:
