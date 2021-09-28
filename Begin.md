@@ -1,6 +1,5 @@
 # Symfony Cli.
 
-[SYMFONY CLI]
 Download & install Symfony Cli:
 
     wget https://get.symfony.com/cli/installer -O - | bash
@@ -9,7 +8,7 @@ Globally:
 
     sudo mv $HOME/.symfony/bin/symfony /usr/local/bin/symfony
 
-Standart cli build command:
+Build command:
 
     symfony new <PROJECT_NAME> --full
     symfony new <PROJECT_NAME> --version=4.4
@@ -30,7 +29,6 @@ Disable dockers services:
     sudo systemctl disable docker.service
 
 Overviews service:
-//sudo service docker stop 
 
 sudo service docker status 
 
