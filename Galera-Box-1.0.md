@@ -816,3 +816,63 @@ Test network connectivity
 
 </ul>
 </section>
+
+
+```js
+    module.exports = {
+        plugins: [
+            new MiniCssExtractPlugin(),
+        ],
+        module: {
+            rules: [{
+                test: /\.css$/i,
+                use: [
+                    MiniCssExtractPlugin.loader,
+                    "css-loader",
+                ],
+            }],
+        },
+    };
+
+    module.exports = {
+        mode: 'development',
+        entry: './assets/app.js',
+        output: {
+            filename: 'app.js',
+            path: path.join(__dirname, 'public/build/')
+        },
+        optimization: {
+            splitChunks: {
+                cacheGroups: {
+                    styles: {
+                        name: 'styles',
+                        test: /\.css$/,
+                        chunks: 'all',
+                        enforce: true
+                    }
+                }
+            }
+        },
+        module: {
+            rules: [{
+                test: /\.css$/,
+                use: [
+                    MiniCssExtractPlugin.loader,
+                    "css-loader"
+                ]
+            }]
+        },
+        plugins: [
+            new MiniCssExtractPlugin({
+                filename: "[name].css",
+            }),
+            new PurgeCssPlugin({
+                paths: glob.sync(`${PATHS.src}/**/ * `, { nodir: true }),
+            }),
+        ]
+    };
+````
+--------------------------------------------------------------------------------------
+
+
+
