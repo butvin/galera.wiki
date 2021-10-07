@@ -2,26 +2,25 @@
 
 
 
-##____HOW_TO_GIT____.md
-
-
-***
-
+##Config git
+```
 		git config user.name
 		git config user.email
 		git config --global user.name "butvin"
 		git config --global user.email ""
 		git config core.fileMode false			
-		 - игнорировать файлы, в которых поменялись права (chmod)
------------------------------------------------------------------------------------------------------------------------
+		 - _игнорировать файлы, в которых изменились только права доступа (результат chmod)_
+
+
 		git remote add origin <git@github.com:butvin/butvin.git>
 		git push -u origin master
------------------------------------------------------------------------------------------------------------------------
-		git branch -M stable					merged with master branch (key -M)
+
+
+		git branch -M stable		_- merged with master branch (key -M)_
 		git push -u origin stable
 		git checkout -b dev-start
 		git push -u origin dev-start
-
+```
 -----------------------------------------------------------------------------------------------------------------------
 
 		git branch -a 							посмотреть уделенные и локальные ветки
