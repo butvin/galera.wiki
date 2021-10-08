@@ -13,6 +13,8 @@ Build command:
     symfony new <PROJECT_NAME> --full
     symfony new <PROJECT_NAME> --version=4.4
 
+If appeares error: `"no PHP binaries detected"`, try to run this: `symfony local:php:refresh`
+
 Composer (without Symfony CLI):
 
     composer create-project symfony/website-skeleton <PROJECT_NAME>
