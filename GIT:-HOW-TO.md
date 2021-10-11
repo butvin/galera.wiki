@@ -8,6 +8,10 @@
 		git config user.email
 		git config --global user.name "butvin serhii"
 		git config --global user.email "dev.dev@dev.io"
+
+		git config user.name "butvin serhii"
+		git config user.email "dev.dev@dev.io"
+
 		git config core.fileMode false			
 		 - _игнорировать файлы, в которых изменились только права доступа (результат chmod)_
 
