@@ -1,8 +1,12 @@
-#___GIT__
+# GIT::HOW TO
 
+##Configure git
 
+```
+git branch --set-upstream-to=origin/master master 
+```
+---
 
-##Config git
 ```
 		git config user.name
 		git config user.email
