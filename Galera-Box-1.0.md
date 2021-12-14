@@ -27,7 +27,7 @@ stopping & remove created containers
 
 ***
 
-`docker volume rm $(docker volume ls -q)` - remove all volumes
+`docker volume rm -f $(docker volume ls -q)` - remove all volumes
 
 ***
 
